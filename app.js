@@ -2,20 +2,20 @@
   "use strict";
 
   const stepNumbers = { rise: "01", water: "02", cool: "03", move: "04", breakfast: "05" };
-  const petStates = [
-    ["0 из 5", "Петровна проснулась. Пока просто лежит"],
-    ["1 из 5", "Встала. Уже хорошо"],
-    ["2 из 5", "Вода на месте. Петровна тоже"],
-    ["3 из 5", "Прохладный компресс — и лицо просыпается"],
-    ["4 из 5", "Мягкое движение. Без кроссфита на выживание"],
-    ["5 из 5", "Петровна проснулась и готова к своему дню"]
-  ];
+  const stepLooks = {
+    rise: [2, "Встала. Уже хорошо"],
+    water: [1, "Попить воды — всегда хорошая идея"],
+    cool: [3, "Прохладный компресс приятно бодрит"],
+    move: [4, "Мягкое движение — сегодня можно без подвигов"],
+    breakfast: [5, "Позавтракала. Петровна на ногах"]
+  };
   const videos = {
     training: ["Мягкая тренировка Soft&Power", "https://kinescope.io/skSt4VXuMPoo1P6ZDB8GpY"],
     massage: ["Массаж лица", "https://kinescope.io/bgXFcid5Fd58WmdchV1dLx"],
     guasha: ["Гуаша-эксперимент с Олей Маркес", "https://kinescope.io/ebMtPvrvzqGTgiwddmZXF4"]
   };
   const done = new Set();
+  const recent = [];
 
   const card = document.querySelector(".pet-card");
   const finish = document.getElementById("finish-section");
@@ -25,15 +25,23 @@
   const videoTitle = document.getElementById("video-title");
   const videoLink = document.getElementById("video-link");
 
+  function currentLook() {
+    if (!done.size) return [0, "Петровна проснулась. Пока просто лежит"];
+    if (done.size === 5) return [5, "Петровна проснулась и готова к своему дню"];
+    const last = [...recent].reverse().find((id) => done.has(id));
+    return stepLooks[last];
+  }
+
   function renderProgress() {
     const count = done.size;
     const progress = Math.round((count / 5) * 100);
+    const [sprite, caption] = currentLook();
     card.className = `pet-card pet-level-${count}`;
     document.getElementById("progress-value").textContent = `${progress}%`;
     document.getElementById("progress-bar").style.width = `${Math.max(progress, 6)}%`;
-    document.getElementById("pet-mode").textContent = petStates[count][0];
-    document.getElementById("pet-state").textContent = petStates[count][1];
-    document.querySelectorAll(".pet-sprite").forEach((image) => image.classList.toggle("active", Number(image.dataset.state) === count));
+    document.getElementById("pet-mode").textContent = `${count} из 5`;
+    document.getElementById("pet-state").textContent = caption;
+    document.querySelectorAll(".pet-sprite").forEach((image) => image.classList.toggle("active", Number(image.dataset.state) === sprite));
     finish.hidden = count !== 5;
     practice.hidden = count !== 5;
   }
@@ -41,7 +49,16 @@
   document.querySelectorAll("[data-step]").forEach((button) => {
     button.addEventListener("click", () => {
       const id = button.dataset.step;
-      if (done.has(id)) done.delete(id); else done.add(id);
+      if (done.has(id)) {
+        done.delete(id);
+        const index = recent.indexOf(id);
+        if (index >= 0) recent.splice(index, 1);
+      } else {
+        done.add(id);
+        const index = recent.indexOf(id);
+        if (index >= 0) recent.splice(index, 1);
+        recent.push(id);
+      }
       const checked = done.has(id);
       const item = document.querySelector(`[data-item="${id}"]`);
       item.classList.toggle("checked", checked);
