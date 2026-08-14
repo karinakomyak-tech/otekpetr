@@ -20,9 +20,9 @@ button, a { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--rose-dark); outline-offset: 3px; }
 
-.site-shell { min-height: 100vh; overflow: hidden; }
+.site-shell { min-height: 100vh; overflow-x: hidden; }
 .site-header { position: sticky; top: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; min-height: 70px; padding: 14px clamp(20px,5vw,76px); background: rgba(247,243,234,.88); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); }
-.site-header .logo { font-size: 24px; font-weight: 900; text-decoration: none; }
+.site-header .logo { display: inline-flex; align-items: center; min-height: 44px; font-size: 24px; font-weight: 900; text-decoration: none; }
 .site-header > span { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
 main { width: min(1400px,100%); margin: auto; padding: 0 clamp(20px,5vw,76px) 110px; }
 .mini-label { margin: 0 0 17px; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .17em; }
@@ -90,7 +90,7 @@ main { width: min(1400px,100%); margin: auto; padding: 0 clamp(20px,5vw,76px) 11
 .massage-inline details p { margin-top: 10px; font-size: 12px; }
 .massage-video { min-width: 245px; background: var(--paper); }
 
-.video-button,.course-button { display: inline-flex; justify-content: space-between; align-items: center; gap: 25px; min-height: 52px; padding: 13px 17px; background: transparent; border: 1px solid var(--ink); font-weight: 800; text-decoration: none; transition: .2s ease; }
+.video-button,.course-button { display: inline-flex; justify-content: space-between; align-items: center; gap: 25px; min-height: 52px; padding: 13px 17px; background: transparent; border: 1px solid var(--ink); font-weight: 800; text-decoration: none; transition: .2s ease; touch-action: manipulation; }
 .video-button:hover { background: var(--lime); }
 
 .finish-section { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 80px; }
@@ -124,7 +124,7 @@ main { width: min(1400px,100%); margin: auto; padding: 0 clamp(20px,5vw,76px) 11
 .practice-card summary { font-weight: 800; cursor: pointer; }
 .practice-card .video-button { width: 100%; }
 .market-links { display: flex; gap: 8px; margin-top: 10px; }
-.market-links a { padding: 8px 10px; border: 1px solid rgba(32,34,31,.3); font-size: 11px; text-decoration: none; }
+.market-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(32,34,31,.3); font-size: 11px; text-decoration: none; }
 
 .course-bridge { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(38px,7vw,95px); align-items: center; margin-top: 100px; padding: clamp(25px,5vw,68px); color: white; background: var(--ink); border-radius: 30px; }
 .course-image-wrap { position: relative; min-height: 480px; }
@@ -138,15 +138,15 @@ main { width: min(1400px,100%); margin: auto; padding: 0 clamp(20px,5vw,76px) 11
 .course-button:hover { background: var(--lime); border-color: var(--lime); }
 .course-copy small { display: block; margin-top: 10px; color: rgba(255,255,255,.45); }
 
-.video-overlay { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 22px; }
+.video-overlay { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
 .video-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: rgba(20,21,19,.76); backdrop-filter: blur(11px); }
-.video-dialog { position: relative; z-index: 2; width: min(980px,100%); max-height: calc(100vh - 44px); overflow: auto; padding: 24px; background: var(--paper); border-radius: 24px; }
+.video-dialog { position: relative; z-index: 2; width: min(980px,100%); max-height: min(100dvh, 100%); overflow: auto; padding: 24px; background: var(--paper); border-radius: 24px; }
 .video-dialog-head { display: flex; justify-content: space-between; gap: 25px; align-items: start; margin-bottom: 18px; }
 .video-dialog-head .mini-label { margin-bottom: 5px; }
 .video-dialog-head h2 { margin: 0; font: 400 clamp(32px,5vw,52px)/1 var(--display); }
 .close-button { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; background: transparent; border: 1px solid var(--ink); border-radius: 50%; font-size: 28px; }
-.video-frame { aspect-ratio: 16/9; overflow: hidden; background: #111; border-radius: 12px; }
-.video-frame iframe { width: 100%; height: 100%; border: 0; }
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #111; border-radius: 12px; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .external-video-link { display: inline-block; margin-top: 12px; color: var(--muted); font-size: 12px; }
 
 footer { display: flex; justify-content: space-between; gap: 25px; padding: 28px clamp(20px,5vw,76px); color: rgba(255,255,255,.58); background: var(--ink); font-size: 11px; }
@@ -204,8 +204,21 @@ footer span { white-space: nowrap; }
   .course-copy { padding: 8px 6px 15px; }
   .course-nudge { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(100vw - 24px); border-radius: 14px; }
   .course-nudge > a { padding-left: 14px; }
-  .video-dialog { padding: 15px; border-radius: 18px; }
+  .video-overlay { padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .video-dialog { padding: 14px 12px 12px; border-radius: 18px; }
+  .video-dialog-head { margin-bottom: 12px; gap: 12px; }
+  .video-dialog-head h2 { font-size: 24px; }
+  .external-video-link { margin-top: 10px; }
   footer { flex-direction: column; }
+}
+
+@media (max-height: 620px) {
+  .video-dialog { padding: 12px 14px; }
+  .video-dialog-head { margin-bottom: 8px; }
+  .video-dialog-head .mini-label { display: none; }
+  .video-dialog-head h2 { font-size: 20px; }
+  .video-frame { max-width: calc((100dvh - 120px) * 16 / 9); margin: 0 auto; }
+  .external-video-link { margin-top: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

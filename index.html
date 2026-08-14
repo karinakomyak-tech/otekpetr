@@ -5,10 +5,23 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Отёка Петровна — утренний тамагочи #sekta</title>
   <meta name="description" content="Пять мягких действий, если проснулась с отёкшим лицом.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://karinakomyak-tech.github.io/otekpetr/">
   <meta property="og:title" content="Отёка Петровна">
   <meta property="og:description" content="Что делать, если проснулась с отёкшим лицом.">
-  <meta property="og:image" content="assets/og.png">
-  <link rel="icon" href="assets/favicon.svg">
+  <meta property="og:image" content="https://karinakomyak-tech.github.io/otekpetr/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Отёка Петровна">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Отёка Петровна">
+  <meta name="twitter:description" content="Что делать, если проснулась с отёкшим лицом.">
+  <meta name="twitter:image" content="https://karinakomyak-tech.github.io/otekpetr/assets/og.jpg">
+  <meta name="theme-color" content="#f7f3ea">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/petrovna-v2.webp">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -34,12 +47,12 @@
             <span class="energy-mark energy-one" aria-hidden="true">✦</span>
             <span class="energy-mark energy-two" aria-hidden="true">✦</span>
             <span class="energy-mark energy-three" aria-hidden="true">✦</span>
-            <img src="assets/petrovna-v2.png" data-state="0" class="pet-sprite active" alt="Отёка Петровна сонная, с тяжёлыми веками и расслабленной позой">
-            <img src="assets/petrovna-water.png" data-state="1" class="pet-sprite" alt="Отёка Петровна приоткрыла один глаз и держит стакан воды">
-            <img src="assets/petrovna-mid.png" data-state="2" class="pet-sprite" alt="Отёка Петровна выпрямилась и смотрит бодрее">
-            <img src="assets/petrovna-cool.png" data-state="3" class="pet-sprite" alt="Отёка Петровна улыбается и прикладывает прохладный компресс к щеке">
-            <img src="assets/petrovna-stretch.png" data-state="4" class="pet-sprite" alt="Отёка Петровна бодро тянется вверх и поднимает одну ногу">
-            <img src="assets/petrovna-awake.png" data-state="5" class="pet-sprite" alt="Отёка Петровна бодрая, улыбается и машет рукой">
+            <img src="assets/petrovna-v2.webp" width="1024" height="1536" fetchpriority="high" decoding="async" data-state="0" class="pet-sprite active" alt="Отёка Петровна сонная, с тяжёлыми веками и расслабленной позой">
+            <img src="assets/petrovna-water.webp" width="1024" height="1536" loading="lazy" decoding="async" data-state="1" class="pet-sprite" alt="Отёка Петровна приоткрыла один глаз и держит стакан воды">
+            <img src="assets/petrovna-mid.webp" width="1024" height="1536" loading="lazy" decoding="async" data-state="2" class="pet-sprite" alt="Отёка Петровна выпрямилась и смотрит бодрее">
+            <img src="assets/petrovna-cool.webp" width="1024" height="1536" loading="lazy" decoding="async" data-state="3" class="pet-sprite" alt="Отёка Петровна улыбается и прикладывает прохладный компресс к щеке">
+            <img src="assets/petrovna-stretch.webp" width="1024" height="1536" loading="lazy" decoding="async" data-state="4" class="pet-sprite" alt="Отёка Петровна бодро тянется вверх и поднимает одну ногу">
+            <img src="assets/petrovna-awake.webp" width="1023" height="1537" loading="lazy" decoding="async" data-state="5" class="pet-sprite" alt="Отёка Петровна бодрая, улыбается и машет рукой">
           </div>
           <p class="pet-mode" id="pet-mode">0 из 5</p>
           <p class="pet-state" id="pet-state">Петровна проснулась. Пока просто лежит</p>
@@ -121,7 +134,7 @@
       </section>
 
       <section class="course-bridge">
-        <div class="course-image-wrap"><img src="assets/summer-prime.jpg" alt="Летний прайм"><span>3 недели</span></div>
+        <div class="course-image-wrap"><img src="assets/summer-prime.webp" loading="lazy" decoding="async" alt="Летний прайм"><span>3 недели</span></div>
         <div class="course-copy">
           <p class="mini-label">#sekta · продолжение</p><h2>Хочешь продолжить — приходи в «Летний прайм».</h2>
           <p>Это три недели коротких тренировок, ухода, питания и режима. Занятия занимают до 30 минут, начать можно в любой день.</p>
@@ -133,6 +146,7 @@
     </main>
 
     <footer><p>Материал носит информационный характер и не заменяет консультацию врача.</p><span>Fresh &amp; Glow · #sekta</span></footer>
+  </div>
 
     <aside class="course-nudge" id="course-nudge" aria-label="Курс Летний прайм" hidden>
       <a href="https://sektaschool.ru/online/summerprime?utm_source=bot&amp;utm_medium=gaidoteki&amp;utm_campaign=summerprime" target="_blank" rel="noreferrer"><span><strong>Летний прайм</strong><small>3 недели · 2 900 ₽</small></span><i aria-hidden="true">↗</i></a>
@@ -143,11 +157,10 @@
       <button class="video-backdrop" id="video-backdrop" aria-label="Закрыть видео"></button>
       <div class="video-dialog">
         <div class="video-dialog-head"><div><p class="mini-label">Практика для мягкого утра</p><h2 id="video-title"></h2></div><button class="close-button" id="close-video" aria-label="Закрыть">×</button></div>
-        <div class="video-frame"><iframe id="video-frame" title="Видео" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+        <div class="video-frame"><iframe id="video-frame" title="Видео" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write" allowfullscreen webkitallowfullscreen playsinline></iframe></div>
         <a id="video-link" href="#" target="_blank" rel="noreferrer" class="external-video-link">Смотреть отдельно ↗</a>
       </div>
     </div>
-  </div>
   <script src="app.js"></script>
 </body>
 </html>

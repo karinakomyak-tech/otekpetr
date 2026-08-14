@@ -16,6 +16,14 @@
   };
   const done = new Set();
   const recent = [];
+  let lastVideoButton = null;
+
+  document.querySelectorAll("img[src$='.webp']").forEach((image) => {
+    image.addEventListener("error", () => {
+      const fallback = image.src.replace(/\.webp$/, image.dataset.state !== undefined ? ".png" : ".jpg");
+      if (image.src !== fallback) image.src = fallback;
+    }, { once: true });
+  });
 
   const card = document.querySelector(".pet-card");
   const finish = document.getElementById("finish-section");
@@ -81,21 +89,28 @@
     document.getElementById("tomorrow-result").hidden = false;
   }));
 
+  function lockPage(lock) {
+    document.documentElement.style.overflow = lock ? "hidden" : "";
+    document.body.style.overflow = lock ? "hidden" : "";
+  }
+
   function closeVideo() {
     modal.hidden = true;
-    frame.src = "";
-    document.body.style.overflow = "";
+    frame.src = "about:blank";
+    lockPage(false);
+    if (lastVideoButton) lastVideoButton.focus({ preventScroll: true });
   }
 
   document.querySelectorAll("[data-video]").forEach((button) => button.addEventListener("click", () => {
     const [title, url] = videos[button.dataset.video];
+    lastVideoButton = button;
     videoTitle.textContent = title;
     frame.title = title;
     frame.src = url.replace("kinescope.io/", "kinescope.io/embed/");
     videoLink.href = url;
     modal.hidden = false;
-    document.body.style.overflow = "hidden";
-    document.getElementById("close-video").focus();
+    lockPage(true);
+    if (!window.matchMedia("(pointer: coarse)").matches) document.getElementById("close-video").focus();
   }));
 
   document.getElementById("close-video").addEventListener("click", closeVideo);
